@@ -2,7 +2,7 @@
 
 Un juego de acción en pixel art para móvil y ordenador. Recorre diez atracciones de una feria encantada y aprende a desvanecerte y a usar Dash con un fantasma de sombrero de copa.
 
-[Jugar a Feria nocturna](https://gootyfer.github.io/feria-nocturna/)
+[Jugar a Feria nocturna](https://israelgutierrez.es/feria-nocturna/)
 
 ## Controles
 
