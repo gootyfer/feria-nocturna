@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#10132a">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Feria nocturna</title>
+    <link rel="stylesheet" href="style.css?v=gran-final">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="icon" href="art/icon-192.png">
+    <link rel="apple-touch-icon" href="art/icon-192.png">
+  </head>
+  <body>
+    <main id="stage" aria-label="Feria nocturna, camino al organillo">
+      <div id="play-layer" inert>
+        <div class="playfield">
+          <div id="game" aria-hidden="true"></div>
+          <div class="hud">
+            <h1 id="level-title">Feria nocturna</h1>
+            <div class="hud-actions">
+              <span id="boss-life" role="status" hidden></span>
+              <span id="life" role="status">Vida 3/3</span>
+              <span id="ammo" title="Recoge palomitas para recargar estrellas">✦ 14</span>
+              <button type="button" id="mute-audio" aria-label="Silenciar audio" aria-pressed="false" title="Silenciar audio">♪</button>
+              <button type="button" id="fullscreen" aria-label="Pantalla completa" aria-controls="screen-help" aria-expanded="false" title="Pantalla completa">⛶</button>
+            </div>
+          </div>
+          <p class="hint" id="hint">Avanza hacia la feria.</p>
+          <p id="screen-help" class="screen-help" role="status" hidden></p>
+          <p id="phase-notice" role="status" hidden>Nueva habilidad · Desvanecerse</p>
+        </div>
+        <div id="joystick" aria-label="Joystick de movimiento y puntería">
+          <span class="direction top">▲</span><span class="direction bottom">▼</span>
+          <span class="direction left">◀</span><span class="direction right">▶</span>
+          <span id="knob"></span>
+        </div>
+        <div class="actions">
+          <button id="fire" type="button"><b aria-hidden="true">✦</b>Disparar</button>
+          <button id="jump" type="button"><b aria-hidden="true">↑</b>Saltar</button>
+          <button id="phase" type="button" aria-label="Desvanecerse" hidden><b aria-hidden="true">◈</b>Desvanecer</button>
+          <button id="dash" type="button" hidden><b aria-hidden="true">»</b>Dash</button>
+        </div>
+        <p class="keys">Flechas · Z saltar · X disparar<span id="phase-key" hidden> · C desvanecerse</span><span id="dash-key" hidden> · V dash</span></p>
+      </div>
+      <section id="intro" class="menu-screen intro" aria-labelledby="intro-title">
+        <div class="intro-layout">
+          <div class="intro-copy">
+            <h1 id="intro-title">Feria<br>nocturna</h1>
+            <p>Un fantasma travieso y diez atracciones encantadas.</p>
+            <button type="button" id="start" class="menu-action" disabled>Empezar partida <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="intro-portrait" aria-hidden="true">
+            <img src="art/icon-512.png" alt="">
+          </div>
+        </div>
+      </section>
+      <section id="result" class="menu-screen result" role="dialog" aria-modal="true" aria-labelledby="result-title" aria-describedby="result-text" hidden>
+        <div class="result-card">
+          <div class="result-copy">
+            <p class="result-kicker" id="result-stage"></p>
+            <h2 id="result-title"></h2>
+            <p id="result-text"></p>
+            <button type="button" id="retry" class="menu-action">Reintentar</button>
+          </div>
+          <div class="result-portrait" aria-hidden="true">
+            <img id="result-art" alt="">
+          </div>
+        </div>
+      </section>
+    </main>
+    <p class="rotate">Gira el móvil para jugar en horizontal.</p>
+    <script defer src="node_modules/phaser/dist/phaser.min.js"></script>
+    <script type="module" src="game.mjs?v=gran-final"></script>
+    <script type="module" src="fullscreen.mjs"></script>
+  </body>
+</html>

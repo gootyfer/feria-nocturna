@@ -1,0 +1,6 @@
+{
+  "name": "feria-nocturna-prototipo",
+  "private": true,
+  "scripts": { "test": "node --test" },
+  "dependencies": { "phaser": "3.90.0" }
+}

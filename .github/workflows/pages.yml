@@ -1,0 +1,55 @@
+name: Publicar en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: prototype/package-lock.json
+      - run: npm ci --prefix prototype
+      - run: npm test --prefix prototype
+      - name: Preparar el juego
+        run: |
+          mkdir -p _site/node_modules/phaser/dist
+          cp prototype/index.html prototype/style.css prototype/manifest.webmanifest _site/
+          for module in prototype/*.mjs; do
+            case "$module" in
+              *.test.mjs) ;;
+              *) cp "$module" _site/ ;;
+            esac
+          done
+          cp -R prototype/art prototype/audio _site/
+          cp prototype/node_modules/phaser/dist/phaser.min.js _site/node_modules/phaser/dist/
+          cp prototype/node_modules/phaser/LICENSE.md _site/node_modules/phaser/
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
